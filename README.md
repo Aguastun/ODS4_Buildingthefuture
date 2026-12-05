@@ -2,7 +2,7 @@
 
 **Versión final:** la presentación y todo el código del proyecto están en la carpeta [`FinalVersion/`](FinalVersion). La app para Windows (`BuildingTheFuture.exe`) se descarga en [Releases](../../releases/latest).
 
-Hecho para Godot 4.7 o más nuevo, con el renderer **Compatibility**, que es el que más teléfonos soporta.
+Hecho para Godot 4.7
 
 ## Declaracion de apoyo con IA:
 Este proyecto fue hecho en parte con ayuda de tutoriales para algunso scripts  
@@ -24,7 +24,7 @@ El comodo de los nodos y las escenas fue guiado con tutoriales en la parte de lo
 Algunos acomodos fueron propuestos por la IA, y aunque no fueron usados, declaro que me base de algunos acomodos para que viera mas coherente las escenas  
 Por ejemplo, yo iba a poner cada pieza de cada como como nodo, la IA, me ayudo a redecatar un diciconario para poder guardar todos los datos y que, al mover algo o agregar algo como una pieza o un kit nuevo, se agragara solo en la escena sin poner otro nodo  
 
-Cosas que no son de codigo y son mas de conceptos y demas estan declarados con sus respectivos mensajes de la IA a continuación:  
+## Cosas que no son de codigo y son mas de conceptos y demas estan declarados con sus respectivos mensajes de la IA a continuación:  
 
 ## Cuentas y licencias de prueba
 | Tipo | Correo | Contraseña |
