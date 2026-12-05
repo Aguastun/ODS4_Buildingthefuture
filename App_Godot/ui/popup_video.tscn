@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/popup_video.gd" id="1_vid"]
+
+[node name="PopupVideo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vid")
+
+[node name="Sombra" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+
+[node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+horizontal_alignment = 1
+
+[node name="Video" type="VideoStreamPlayer" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 340)
+layout_mode = 2
+expand = true
+
+[node name="Cerrar" type="Button" parent="Centro/Panel/Columna"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Cerrar"
+
+[connection signal="gui_input" from="Sombra" to="." method="_on_sombra_input"]
+[connection signal="finished" from="Centro/Panel/Columna/Video" to="Centro/Panel/Columna/Video" method="play"]
+[connection signal="pressed" from="Centro/Panel/Columna/Cerrar" to="." method="queue_free"]

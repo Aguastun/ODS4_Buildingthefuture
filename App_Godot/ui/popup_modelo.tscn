@@ -1,0 +1,85 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/popup_modelo.gd" id="1_mod"]
+[ext_resource type="PackedScene" path="res://visor/visor.tscn" id="2_visor"]
+
+[node name="PopupModelo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mod")
+
+[node name="Sombra" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+
+[node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+horizontal_alignment = 1
+
+[node name="Contenedor" type="SubViewportContainer" parent="Centro/Panel/Columna"]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 2
+stretch = true
+
+[node name="Vista" type="SubViewport" parent="Centro/Panel/Columna/Contenedor"]
+own_world_3d = true
+transparent_bg = true
+size = Vector2i(600, 600)
+
+[node name="Visor" parent="Centro/Panel/Columna/Contenedor/Vista" instance=ExtResource("2_visor")]
+unique_name_in_owner = true
+
+[node name="Ayuda" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TextoSuave"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Botones" type="HBoxContainer" parent="Centro/Panel/Columna"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Centrar" type="Button" parent="Centro/Panel/Columna/Botones"]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BotonSecundario"
+text = "Centrar"
+
+[node name="Cerrar" type="Button" parent="Centro/Panel/Columna/Botones"]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cerrar"
+
+[connection signal="gui_input" from="Sombra" to="." method="_on_sombra_input"]
+[connection signal="pressed" from="Centro/Panel/Columna/Botones/Centrar" to="Centro/Panel/Columna/Contenedor/Vista/Visor" method="reset_vista"]
+[connection signal="pressed" from="Centro/Panel/Columna/Botones/Cerrar" to="." method="queue_free"]

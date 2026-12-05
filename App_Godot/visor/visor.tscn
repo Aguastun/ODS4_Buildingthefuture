@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b0wa8tb06y52t"]
+
+[ext_resource type="Script" uid="uid://dw6qjutaq3tv0" path="res://visor/visor.gd" id="1_visor"]
+
+[node name="Visor" type="Node3D" unique_id=1512822044]
+script = ExtResource("1_visor")
+
+[node name="Pivote" type="Node3D" parent="." unique_id=631216445]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=182522421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+current = true
+
+[node name="Luz" type="DirectionalLight3D" parent="." unique_id=1990288611]
+transform = Transform3D(0.87758255, -0.34391883, 0.334019, 0, 0.6967067, 0.7173561, -0.47942555, -0.6295392, 0.61141765, 0, 0, 0)
+light_energy = 1.2

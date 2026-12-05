@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://d103bneuuac63"]
+
+[ext_resource type="Script" uid="uid://cv3632xhlywgj" path="res://pantallas/login.gd" id="1_log"]
+[ext_resource type="Texture2D" uid="uid://d1i3fvhxhvu1n" path="res://assets/logo.png" id="2_logo"]
+
+[node name="Login" type="Control" unique_id=81366662]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_log")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.5765, 0.7725, 0.9922, 1)
+
+[node name="Margen" type="MarginContainer" parent="." unique_id=1619414931]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Columna" type="VBoxContainer" parent="Margen" unique_id=497784960]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Indicacion" type="Label" parent="Margen/Columna" unique_id=276347691]
+layout_mode = 2
+theme_type_variation = &"TextoOscuro"
+theme_override_font_sizes/font_size = 28
+text = "Inicia sesión para continuar"
+horizontal_alignment = 1
+
+[node name="Titulo" type="Label" parent="Margen/Columna" unique_id=313887196]
+layout_mode = 2
+theme_type_variation = &"TextoOscuro"
+theme_override_font_sizes/font_size = 56
+text = "Building the Future"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Tarjeta" type="PanelContainer" parent="Margen/Columna" unique_id=1095917180]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PanelOscuro"
+
+[node name="Interior" type="VBoxContainer" parent="Margen/Columna/Tarjeta" unique_id=1658429843]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Cabecera" type="HBoxContainer" parent="Margen/Columna/Tarjeta/Interior" unique_id=1180406028]
+layout_mode = 2
+
+[node name="TituloLogin" type="Label" parent="Margen/Columna/Tarjeta/Interior/Cabecera" unique_id=337317547]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 64
+text = "Log in"
+
+[node name="Logo" type="TextureRect" parent="Margen/Columna/Tarjeta/Interior/Cabecera" unique_id=2075421918]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+texture = ExtResource("2_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LblCorreo" type="Label" parent="Margen/Columna/Tarjeta/Interior" unique_id=876005063]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Correo escolar"
+
+[node name="Correo" type="LineEdit" parent="Margen/Columna/Tarjeta/Interior" unique_id=233196173]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"CampoGris"
+placeholder_text = "alumno@escuela.edu.mx"
+virtual_keyboard_type = 5
+
+[node name="LblContrasena" type="Label" parent="Margen/Columna/Tarjeta/Interior" unique_id=593949287]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Contraseña"
+
+[node name="Contrasena" type="LineEdit" parent="Margen/Columna/Tarjeta/Interior" unique_id=199115891]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"CampoGris"
+placeholder_text = "••••••"
+virtual_keyboard_type = 6
+secret = true
+
+[node name="Error" type="Label" parent="Margen/Columna/Tarjeta/Interior" unique_id=927947525]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TextoError"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Relleno" type="Control" parent="Margen/Columna/Tarjeta/Interior" unique_id=609716334]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnEntrar" type="Button" parent="Margen/Columna/Tarjeta/Interior" unique_id=1759308077]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 84)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"BotonPildora"
+text = "Entrar"
+
+[node name="BtnOlvide" type="Button" parent="Margen/Columna" unique_id=944721559]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BotonEnlace"
+text = "¿Olvidaste tu contraseña?"
+
+[node name="BtnIrRegistro" type="Button" parent="Margen/Columna" unique_id=1109822910]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BotonEnlace"
+text = "¿No tienes cuenta? Regístrate"
+
+[node name="BtnRegresar" type="Button" parent="Margen/Columna" unique_id=1882515848]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BotonEnlace"
+text = "Regresar al menú"

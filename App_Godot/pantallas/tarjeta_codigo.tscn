@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[node name="TarjetaCodigo" type="PanelContainer"]
+
+[node name="Columna" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Titulo" type="Label" parent="Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+autowrap_mode = 3
+
+[node name="Lineas" type="Label" parent="Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TextoSuave"
+theme_override_font_sizes/font_size = 22
+
+[node name="Texto" type="Label" parent="Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3

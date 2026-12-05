@@ -1,0 +1,63 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/popup_materiales.gd" id="1_mat"]
+
+[node name="PopupMateriales" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mat")
+
+[node name="Sombra" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Centro"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Titulo" type="Label" parent="Centro/Panel/Columna"]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "Materiales"
+horizontal_alignment = 1
+
+[node name="Nombre" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+horizontal_alignment = 1
+
+[node name="Lista" type="VBoxContainer" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Cerrar" type="Button" parent="Centro/Panel/Columna"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Cerrar"
+
+[connection signal="gui_input" from="Sombra" to="." method="_on_sombra_input"]
+[connection signal="pressed" from="Centro/Panel/Columna/Cerrar" to="." method="queue_free"]

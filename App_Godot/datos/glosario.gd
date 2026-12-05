@@ -1,0 +1,85 @@
+extends RefCounted
+# GLOSARIO
+#Apoyo de IA, me ayudo a definir los componentes en un lenguaje simple
+#Ademas de hacer la estructura del glosario, dejo la estructura que me propuso la IA aqui.
+
+#ESTRUCTURA PROPUESTA:
+#Agregar un término = agregar un diccionario aquí.
+#   nombre       lo que se ve en la lista (se ordena solo, alfabéticamente)
+#   kit          a qué kit pertenece ("Mini sumo", "Brazo robot" o "General")
+#   descripcion  qué es y para qué sirve, en palabras sencillas
+#   imagen       foto (vacío = sin foto todavía)
+#   modelo       .glb del componente para verlo en 3D. Si no existe o no se puede abrir,
+#                se muestra la "forma" de respaldo (una figura sencilla).
+#   forma        figura de respaldo: {forma: "caja"/"cilindro", tam / radio+alto, color}
+
+const TERMINOS := [
+	{"nombre": "Arduino Nano", "kit": "Mini sumo",
+		"descripcion": "Es el cerebro del robot: una computadora muy pequeña que lee los sensores y decide cómo mover los motores, siguiendo el código que le cargas.",
+		"imagen": "", "modelo": "",
+		"forma": {"forma": "caja", "tam": Vector3(1.8, 0.15, 0.7), "color": "#1f6fb2"}},
+	{"nombre": "Base de PLA", "kit": "Mini sumo",
+		"descripcion": "Es el esqueleto del minisumo: la pieza de plástico, impresa en 3D, donde se atornilla todo lo demás.",
+		"imagen": "", "modelo": "res://modelos/minisumo/base_pla.glb",
+		"forma": {"forma": "caja", "tam": Vector3(1.6, 0.5, 1.7), "color": "#8e8e8e"}},
+	{"nombre": "Batería LiPo", "kit": "Mini sumo",
+		"descripcion": "Le da energía a todo el robot. Es pequeña pero muy potente. Por eso se conecta al final y con un adulto, y nunca se debe golpear, doblar ni perforar.",
+		"imagen": "res://assets/glosario/lipo.jpg", "modelo": "res://modelos/minisumo/bateria.glb",
+		"forma": {"forma": "caja", "tam": Vector3(1.8, 0.45, 0.7), "color": "#c9b23a"}},
+	{"nombre": "Cuchilla (katana)", "kit": "Mini sumo",
+		"descripcion": "Una placa de metal delgada al frente del robot. Se mete debajo del rival para levantarlo y sacarlo del dohyo. ¡Tiene filo: manéjala con cuidado!",
+		"imagen": "", "modelo": "res://modelos/minisumo/katana.glb",
+		"forma": {"forma": "caja", "tam": Vector3(2.0, 0.05, 0.45), "color": "#bebcba"}},
+	{"nombre": "Dohyo", "kit": "Mini sumo",
+		"descripcion": "La pista redonda donde pelean los robots de sumo. Es negra con un borde blanco: el robot que sale primero del círculo pierde.",
+		"imagen": "res://assets/fotos/sumo.jpg", "modelo": "",
+		"forma": {"forma": "cilindro", "radio": 1.0, "alto": 0.08, "color": "#1b1b1b"}},
+	{"nombre": "Driver de motores TB6612", "kit": "Mini sumo",
+		"descripcion": "El Arduino no tiene fuerza para mover los motores él solo. El driver recibe sus órdenes y le pasa a los motores la energía de la batería: más rápido, más lento, adelante o atrás.",
+		"imagen": "res://assets/glosario/tb6612.jpg", "modelo": "",
+		"forma": {"forma": "caja", "tam": Vector3(1.0, 0.1, 1.0), "color": "#c0392b"}},
+	{"nombre": "Estaño", "kit": "General",
+		"descripcion": "Un metal que se derrite con el cautín para pegar cables y piezas electrónicas. Se usa siempre con supervisión, porque el cautín quema.",
+		"imagen": "", "modelo": "",
+		"forma": {"forma": "cilindro", "radio": 0.6, "alto": 0.3, "color": "#c0c0c0"}},
+	{"nombre": "Llanta", "kit": "Mini sumo",
+		"descripcion": "Las ruedas del robot. Están hechas de un material que agarra bien el piso para que el robot no se resbale cuando empuja.",
+		"imagen": "res://assets/glosario/llanta.jpg", "modelo": "res://modelos/minisumo/llanta_26mm.glb",
+		"forma": {"forma": "cilindro", "radio": 1.0, "alto": 0.9, "color": "#e8590c"}},
+	{"nombre": "Módulo de arranque", "kit": "Mini sumo",
+		"descripcion": "Un receptor que recibe la señal del juez para empezar o detener la pelea. Así ningún robot arranca antes de tiempo.",
+		"imagen": "", "modelo": "",
+		"forma": {"forma": "caja", "tam": Vector3(0.8, 0.3, 0.6), "color": "#2d2d2d"}},
+	{"nombre": "Motorreductor", "kit": "Mini sumo",
+		"descripcion": "Un motor con engranes que lo hacen girar más lento pero con mucha más fuerza. Es lo que mueve las llantas.",
+		"imagen": "", "modelo": "res://modelos/minisumo/motor.glb",
+		"forma": {"forma": "cilindro", "radio": 0.5, "alto": 1.8, "color": "#b08d57"}},
+	{"nombre": "Placa E-Robots", "kit": "Mini sumo",
+		"descripcion": "Una tarjeta donde se conectan el Arduino, el driver, los sensores y la batería. Así no hay un montón de cables sueltos.",
+		"imagen": "res://assets/glosario/placa_erobots.jpg", "modelo": "",
+		"forma": {"forma": "caja", "tam": Vector3(2.0, 0.08, 0.9), "color": "#c0392b"}},
+	{"nombre": "Placas de acero y aluminio", "kit": "Mini sumo",
+		"descripcion": "Van abajo del robot y le dan peso. Un robot más pesado es más difícil de empujar (en minisumo el límite es de 500 gramos).",
+		"imagen": "", "modelo": "res://modelos/minisumo/placa_acero.glb",
+		"forma": {"forma": "caja", "tam": Vector3(1.6, 0.2, 1.0), "color": "#a69e96"}},
+	{"nombre": "PWM", "kit": "General",
+		"descripcion": "Es la forma en que el Arduino controla la velocidad: prende y apaga el motor muy, muy rápido. En el código, 255 es a toda velocidad y 0 es detenido.",
+		"imagen": "", "modelo": "",
+		"forma": {"forma": "caja", "tam": Vector3(1.6, 0.6, 0.1), "color": "#3b82f6"}},
+	{"nombre": "Sensor de línea QTR-1A", "kit": "Mini sumo",
+		"descripcion": "Mira hacia el piso y distingue el negro del dohyo del borde blanco. Así el robot sabe cuándo está a punto de salirse.",
+		"imagen": "res://assets/glosario/qtr1a.jpg", "modelo": "",
+		"forma": {"forma": "caja", "tam": Vector3(0.9, 0.1, 0.6), "color": "#c0392b"}},
+	{"nombre": "Sensor de proximidad JS40F", "kit": "Mini sumo",
+		"descripcion": "Detecta si hay algo enfrente, como el robot rival, sin tocarlo. El minisumo usa 5: tres al frente y uno en cada lado.",
+		"imagen": "res://assets/glosario/sensor_prox.jpg", "modelo": "res://modelos/minisumo/sensor_proximidad.glb",
+		"forma": {"forma": "caja", "tam": Vector3(1.4, 0.9, 1.0), "color": "#1b1b1b"}},
+	{"nombre": "Servomotor", "kit": "Brazo robot",
+		"descripcion": "Un motor que gira hasta un ángulo exacto (por ejemplo, 90°) y se queda ahí. Mueve cada articulación del brazo robot.",
+		"imagen": "", "modelo": "",
+		"forma": {"forma": "caja", "tam": Vector3(1.2, 1.1, 0.6), "color": "#1f3b8f"}},
+	{"nombre": "Tapa", "kit": "Mini sumo",
+		"descripcion": "La cubierta de plástico, impresa en 3D, que protege la electrónica de los golpes.",
+		"imagen": "", "modelo": "res://modelos/minisumo/tapa.glb",
+		"forma": {"forma": "caja", "tam": Vector3(1.7, 0.7, 1.4), "color": "#a7adb8"}},
+]

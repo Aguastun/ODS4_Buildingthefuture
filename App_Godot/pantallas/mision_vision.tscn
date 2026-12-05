@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://b0qo33pm05yit"]
+
+[ext_resource type="Script" uid="uid://drf7u8aaiv3oi" path="res://pantallas/mision_vision.gd" id="1_mv"]
+[ext_resource type="Texture2D" uid="uid://bdbcv6a742cd5" path="res://assets/fotos/equipo.jpg" id="4_equipo"]
+[ext_resource type="Texture2D" uid="uid://d3hkiflt61gpp" path="res://assets/fotos/sumo.jpg" id="5_sumo"]
+[ext_resource type="Texture2D" uid="uid://blhx37hgd2717" path="res://assets/fotos/arena.jpg" id="6_arena"]
+[ext_resource type="Texture2D" uid="uid://dipirpj841wns" path="res://assets/fotos/robot_rojo.jpg" id="7_rojo"]
+[ext_resource type="Texture2D" uid="uid://bls4us6rn4yu" path="res://assets/fotos/ajustes.jpg" id="8_ajustes"]
+[ext_resource type="Texture2D" uid="uid://b1r4a3sea1ygh" path="res://assets/fotos/defensas.jpg" id="9_defensas"]
+
+[node name="MisionVision" type="Control" unique_id=1910528433]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mv")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0431, 0.1216, 0.2941, 1)
+
+[node name="Margen" type="MarginContainer" parent="." unique_id=1274541807]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Columna" type="VBoxContainer" parent="Margen" unique_id=1509254937]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Titulo" type="Label" parent="Margen/Columna" unique_id=2139051836]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "Misión, visión y valores"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Margen/Columna" unique_id=194675524]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Textos" type="VBoxContainer" parent="Margen/Columna/Scroll" unique_id=1440811928]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Foto_equipo" type="TextureRect" parent="Margen/Columna/Scroll/Textos" unique_id=1968706087]
+custom_minimum_size = Vector2(0, 380)
+layout_mode = 2
+texture = ExtResource("4_equipo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MisionTitulo" type="Label" parent="Margen/Columna/Scroll/Textos" unique_id=758788528]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Misión"
+
+[node name="Mision" type="Label" parent="Margen/Columna/Scroll/Textos" unique_id=638876868]
+layout_mode = 2
+text = "Acercar la robótica y la mecatrónica a estudiantes de secundaria de 13 a 15 años, mediante una aplicación interactiva y kits de construcción que se aprenden armando. Así, las escuelas públicas y privadas, pueden ofrecer una educación STEM práctica, clara y de calidad."
+autowrap_mode = 3
+
+[node name="Foto_sumo" type="TextureRect" parent="Margen/Columna/Scroll/Textos" unique_id=287505106]
+custom_minimum_size = Vector2(0, 380)
+layout_mode = 2
+texture = ExtResource("5_sumo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VisionTitulo" type="Label" parent="Margen/Columna/Scroll/Textos" unique_id=1197012286]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Visión"
+
+[node name="Vision" type="Label" parent="Margen/Columna/Scroll/Textos" unique_id=864961385]
+layout_mode = 2
+text = "Ser una herramienta educativa de referencia para el aprendizaje temprano de la robótica en México. Queremos contribuir al ODS 4 (Educación de calidad) y lograr que más jóvenes descubran su vocación en las áreas STEM y se animen a construir soluciones para el futuro."
+autowrap_mode = 3
+
+[node name="Foto_arena" type="TextureRect" parent="Margen/Columna/Scroll/Textos" unique_id=1314518979]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+texture = ExtResource("6_arena")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ValoresTitulo" type="Label" parent="Margen/Columna/Scroll/Textos" unique_id=1826577074]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Valores"
+
+[node name="Valores" type="Label" parent="Margen/Columna/Scroll/Textos" unique_id=1844396313]
+layout_mode = 2
+text = "•  Accesibilidad: diseñamos para que cualquier escuela, sin importar sus recursos o su conexión a internet, pueda usar nuestra herramienta.
+
+•  Aprender haciendo: creemos que la robótica se entiende mejor armando, probando y equivocándose que solo leyendo.
+
+•  Inclusión: cada estudiante puede aprender a su propio ritmo, sin importar su nivel previo, su escuela o su contexto.
+
+•  Curiosidad: fomentamos las preguntas y las ganas de entender cómo funcionan las cosas.
+
+•  Creatividad: impulsamos a los estudiantes a imaginar, mejorar y crear sus propias ideas."
+autowrap_mode = 3
+
+[node name="GaleriaTitulo" type="Label" parent="Margen/Columna/Scroll/Textos" unique_id=537765820]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "En acción"
+
+[node name="Galeria" type="HBoxContainer" parent="Margen/Columna/Scroll/Textos" unique_id=1245041599]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Foto_robot_rojo" type="TextureRect" parent="Margen/Columna/Scroll/Textos/Galeria" unique_id=852133313]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("7_rojo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Foto_ajustes" type="TextureRect" parent="Margen/Columna/Scroll/Textos/Galeria" unique_id=128368507]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("8_ajustes")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Foto_defensas" type="TextureRect" parent="Margen/Columna/Scroll/Textos/Galeria" unique_id=818483889]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("9_defensas")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ContactoTitulo" type="Label" parent="Margen/Columna/Scroll/Textos" unique_id=1324353079]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Contacto"
+
+[node name="Contacto" type="Label" parent="Margen/Columna/Scroll/Textos" unique_id=900160081]
+layout_mode = 2
+theme_type_variation = &"TextoSuave"
+text = "Para pedir kits, donaciones o resolver dudas, escríbenos."
+autowrap_mode = 3
+
+[node name="BtnCorreo" type="Button" parent="Margen/Columna" unique_id=739838600]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"BotonSecundario"
+text = "Escribir correo"
+
+[node name="BtnRegresar" type="Button" parent="Margen/Columna" unique_id=1747767220]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Regresar al menú"

@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://brllsquu380jk"]
+
+[ext_resource type="Script" uid="uid://bf6xvsxo1ttx6" path="res://pantallas/codigo.gd" id="1_cod"]
+
+[sub_resource type="SystemFont" id="SystemFont_mono"]
+font_names = PackedStringArray("Consolas", "Courier New", "Droid Sans Mono", "monospace")
+
+[node name="Codigo" type="Control" unique_id=323504404]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cod")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0431, 0.1216, 0.2941, 1)
+
+[node name="Margen" type="MarginContainer" parent="." unique_id=447157780]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 40
+
+[node name="Columna" type="VBoxContainer" parent="Margen" unique_id=54692857]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Titulo" type="Label" parent="Margen/Columna" unique_id=1455734539]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "Código"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Margen/Columna" unique_id=1234300022]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TextoSuave"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Margen/Columna" unique_id=1282102009]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Contenido" type="VBoxContainer" parent="Margen/Columna/Scroll" unique_id=184558013]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Secciones" type="VBoxContainer" parent="Margen/Columna/Scroll/Contenido" unique_id=444995692]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CodigoTitulo" type="Label" parent="Margen/Columna/Scroll/Contenido" unique_id=261440097]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Código completo"
+
+[node name="Codigo" type="CodeEdit" parent="Margen/Columna/Scroll/Contenido" unique_id=951637243]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 900)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_mono")
+theme_override_font_sizes/font_size = 18
+editable = false
+gutters_draw_line_numbers = true
+
+[node name="Botones" type="HBoxContainer" parent="Margen/Columna" unique_id=662274077]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BtnCopiar" type="Button" parent="Margen/Columna/Botones" unique_id=1084424439]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BotonSecundario"
+text = "Copiar código"
+
+[node name="BtnRegresar" type="Button" parent="Margen/Columna/Botones" unique_id=81186042]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Regresar"
